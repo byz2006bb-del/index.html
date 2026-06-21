@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KU SunGuard - 고려대 입실렌티 자외선 케어</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="고려대학교 축제 입실렌티에서 실시간 자외선 지수, 선크림 재도포 알림, 수분 트래커를 통해 피부와 건강을 지켜주는 스마트 케어 서비스입니다.">
+  <meta name="author" content="KU SunGuard Team">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- App Container -->
+  <div id="app">
+
+    <!-- 1. AUTH SCREEN: Login -->
+    <div id="screen-login" class="screen auth-screen">
+      <div class="glass-card auth-card">
+        <div class="brand">
+          <div class="logo-tiger-icon">🐯</div>
+          <h1>KU SunGuard</h1>
+          <p class="subtitle">입실렌티 자외선 & 수분 케어 솔루션</p>
+        </div>
+        <form id="login-form">
+          <div class="input-group">
+            <label for="login-id">학번 또는 ID</label>
+            <input type="text" id="login-id" placeholder="학번(예: 20261234) 또는 ID 입력" required autocomplete="username">
+          </div>
+          <div class="input-group">
+            <label for="login-pw">비밀번호</label>
+            <input type="password" id="login-pw" placeholder="비밀번호 입력" required autocomplete="current-password">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">로그인</button>
+        </form>
+        <div class="auth-footer">
+          아직 회원이 아니신가요? <button id="btn-go-register" class="btn-link">회원가입</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. AUTH SCREEN: Register -->
+    <div id="screen-register" class="screen auth-screen" style="display: none;">
+      <div class="glass-card auth-card">
+        <div class="brand">
+          <div class="logo-tiger-icon">🐯</div>
+          <h1>회원가입</h1>
+          <p class="subtitle">KU SunGuard 계정을 생성합니다.</p>
+        </div>
+        <form id="register-form">
+          <div class="input-group">
+            <label for="register-name">이름 (닉네임)</label>
+            <input type="text" id="register-name" placeholder="호이(Hoy) 입력" required>
+          </div>
+          <div class="input-group">
+            <label for="register-id">학번 또는 ID</label>
+            <input type="text" id="register-id" placeholder="아이디 지정" required autocomplete="username">
+          </div>
+          <div class="input-group">
+            <label for="register-pw">비밀번호</label>
+            <input type="password" id="register-pw" placeholder="비밀번호 지정" required autocomplete="new-password">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">가입하기</button>
+        </form>
+        <div class="auth-footer">
+          이미 가입하셨나요? <button id="btn-go-login" class="btn-link">로그인</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. SKIN SELECTION SCREEN -->
+    <div id="screen-skin-setup" class="screen setup-screen" style="display: none;">
+      <div class="glass-card setup-card">
+        <div class="setup-header">
+          <h2>🐯 반가워요! 피부 타입을 알려주세요</h2>
+          <p>피부 타입에 따라 자외선 위험 가이드 및 선크림 재도포 최적 주기를 맞춤 지정합니다.</p>
+        </div>
+        <div class="skin-options">
+          <!-- Oily Skin Card -->
+          <label class="skin-card">
+            <input type="radio" name="skin-type" value="oily" checked>
+            <div class="card-content">
+              <span class="icon">✨</span>
+              <h3>지성 피부</h3>
+              <p>피지 분비가 많은 타입</p>
+              <ul class="specs">
+                <li>자외선 재도포 권장: <strong>3시간</strong></li>
+                <li>오일 프리 및 가벼운 플루이드 선케어 제품 권장</li>
+              </ul>
+            </div>
+          </label>
+          <!-- Dry Skin Card -->
+          <label class="skin-card">
+            <input type="radio" name="skin-type" value="dry">
+            <div class="card-content">
+              <span class="icon">💧</span>
+              <h3>건성 피부</h3>
+              <p>수분과 유분이 부족한 타입</p>
+              <ul class="specs">
+                <li>자외선 재도포 권장: <strong>2.5시간</strong></li>
+                <li>보습 성분이 강화된 촉촉한 크림 타입 선케어 권장</li>
+              </ul>
+            </div>
+          </label>
+          <!-- Sensitive Skin Card -->
+          <label class="skin-card">
+            <input type="radio" name="skin-type" value="sensitive">
+            <div class="card-content">
+              <span class="icon">🛡️</span>
+              <h3>민감성 피부</h3>
+              <p>자외선에 쉽게 붉어지는 타입</p>
+              <ul class="specs">
+                <li>자외선 재도포 권장: <strong>2시간</strong></li>
+                <li>피부 무자극 논케미컬 무기자차 선케어 강력 권장</li>
+              </ul>
+            </div>
+          </label>
+        </div>
+        <button id="btn-save-skin" class="btn btn-primary btn-block">맞춤 케어 시작하기</button>
+      </div>
+    </div>
+
+    <!-- 4. MAIN DASHBOARD SCREEN -->
+    <div id="screen-dashboard" class="screen dashboard-screen" style="display: none;">
+      <!-- Dashboard Top Header -->
+      <header class="dashboard-header">
+        <div class="logo">
+          <span class="header-logo-icon">🐯</span>
+          <h2>KU SunGuard</h2>
+        </div>
+        <div class="user-meta">
+          <span id="user-display-name">선배님</span>
+          <span class="badge" id="user-display-skin">지성 피부</span>
+          <button id="btn-logout" class="btn btn-sm btn-outline">로그아웃</button>
+        </div>
+      </header>
+
+      <!-- Main Dashboard Grid -->
+      <main class="dashboard-content">
+        <!-- LEFT: Character and Current UV Information -->
+        <section class="dashboard-left">
+          <!-- KU Tiger Character Card -->
+          <div class="glass-card tiger-card" id="tiger-card">
+            <div class="tiger-container">
+              <!-- KU Tiger Dynamic SVG -->
+              <svg id="ku-tiger" viewBox="0 0 200 200">
+                <!-- Shadow -->
+                <ellipse cx="100" cy="180" rx="60" ry="10" fill="rgba(0, 0, 0, 0.2)" />
+                
+                <!-- Ears -->
+                <path d="M 50,55 C 35,40 30,70 50,75 Z" fill="#b82d3b" stroke="#8A162B" stroke-width="3" />
+                <path d="M 50,55 C 40,45 38,62 48,65 Z" fill="#F0C27B" />
+                
+                <path d="M 150,55 C 165,40 170,70 150,75 Z" fill="#b82d3b" stroke="#8A162B" stroke-width="3" />
+                <path d="M 150,55 C 160,45 162,62 152,65 Z" fill="#F0C27B" />
+                
+                <!-- Tiger Head Back/Base -->
+                <circle cx="100" cy="115" r="55" fill="#c93846" stroke="#8A162B" stroke-width="4" />
+                <!-- Crimson Face Mask/Inlay -->
+                <path d="M 55,115 C 55,75 145,75 145,115 C 145,150 55,150 55,115 Z" fill="#a82132" />
+                
+                <!-- Cheek Whites (Tiger Side fluff) -->
+                <path d="M 48,110 Q 35,120 48,130 Q 40,118 48,110 Z" fill="#FFFFFF" />
+                <path d="M 152,110 Q 165,120 152,130 Q 160,118 152,110 Z" fill="#FFFFFF" />
+
+                <!-- Tiger Stripes (Black curves) -->
+                <!-- Forehead stripes -->
+                <path d="M 100,65 L 100,75 M 92,68 L 96,75 M 108,68 L 104,75" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" />
+                <!-- Side stripes -->
+                <path d="M 50,105 Q 60,107 65,108" stroke="#1A1A1A" stroke-width="3" fill="none" stroke-linecap="round" />
+                <path d="M 50,118 Q 60,119 63,120" stroke="#1A1A1A" stroke-width="3" fill="none" stroke-linecap="round" />
+                
+                <path d="M 150,105 Q 140,107 135,108" stroke="#1A1A1A" stroke-width="3" fill="none" stroke-linecap="round" />
+                <path d="M 150,118 Q 140,119 137,120" stroke="#1A1A1A" stroke-width="3" fill="none" stroke-linecap="round" />
+                
+                <!-- Snout/Muzzle (White area around nose/mouth) -->
+                <path d="M 80,130 C 80,115 120,115 120,130 C 120,143 80,143 80,130 Z" fill="#FFFFFF" stroke="#8A162B" stroke-width="2" />
+                <!-- Nose -->
+                <polygon points="94,121 106,121 100,127" fill="#1A1A1A" />
+                <!-- Mouth -->
+                <path id="tiger-mouth" d="M 94,131 Q 100,135 106,131" stroke="#1A1A1A" stroke-width="2.5" fill="none" stroke-linecap="round" />
+                
+                <!-- Eyes (Normal) -->
+                <g id="tiger-eyes">
+                  <circle cx="78" cy="104" r="5.5" fill="#1A1A1A" />
+                  <circle cx="76" cy="102" r="2" fill="#FFFFFF" />
+                  <circle cx="122" cy="104" r="5.5" fill="#1A1A1A" />
+                  <circle cx="120" cy="102" r="2" fill="#FFFFFF" />
+                  <!-- Blushing cheeks -->
+                  <circle cx="68" cy="116" r="6" fill="#F08080" opacity="0.6" />
+                  <circle cx="132" cy="116" r="6" fill="#F08080" opacity="0.6" />
+                </g>
+
+                <!-- DYNAMIC ACCESSORIES (controlled by CSS via weather state) -->
+                
+                <!-- 1. SUNGLASSES (Normal/Warning/Danger states) -->
+                <g id="acc-sunglasses" class="tiger-accessory">
+                  <path d="M 62,103 Q 78,100 94,103 C 96,104 104,104 106,103 Q 122,100 138,103 Q 142,104 142,108 Q 138,122 122,122 Q 106,122 106,110 C 104,108 96,108 94,110 Q 94,122 78,122 Q 62,122 58,108 Q 58,103 62,103 Z" fill="#111" stroke="#D4AF37" stroke-width="2" />
+                  <path d="M 66,106 L 82,118 M 114,106 L 130,118" stroke="rgba(255,255,255,0.3)" stroke-width="2.5" stroke-linecap="round" />
+                </g>
+
+                <!-- 2. SUNCREAM SPOTS (Dotted on cheeks) -->
+                <g id="acc-suncream" class="tiger-accessory">
+                  <path d="M 64,113 Q 68,110 70,114 Q 72,118 67,118 Q 63,116 64,113 Z" fill="#FFFFFF" opacity="0.9" />
+                  <path d="M 136,113 Q 132,110 130,114 Q 128,118 133,118 Q 137,116 136,113 Z" fill="#FFFFFF" opacity="0.9" />
+                  <!-- Forehead dot -->
+                  <circle cx="100" cy="85" r="4.5" fill="#FFFFFF" opacity="0.9" />
+                </g>
+
+                <!-- 3. SAFARI HAT -->
+                <g id="acc-hat" class="tiger-accessory">
+                  <!-- Crown -->
+                  <path d="M 65,65 C 65,30 135,30 135,65 Z" fill="#E6C280" stroke="#8A162B" stroke-width="3" />
+                  <!-- Crimson ribbon on hat -->
+                  <path d="M 67,58 C 75,54 125,54 133,58 L 135,65 C 125,61 75,61 65,65 Z" fill="#8A162B" />
+                  <!-- Brim -->
+                  <ellipse cx="100" cy="66" rx="55" ry="10" fill="#D2B48C" stroke="#8A162B" stroke-width="3" />
+                </g>
+
+                <!-- 4. SWEAT DROPLETS (Animated) -->
+                <g id="acc-sweat" class="tiger-accessory animated-sweat">
+                  <!-- Left sweat drop -->
+                  <path d="M 52,90 C 52,85 57,85 57,90 C 57,93 54,96 52,98 C 50,96 48,93 48,90 Z" fill="#00BFFF" opacity="0.8" transform="rotate(-15 52 90)" />
+                  <!-- Right sweat drop -->
+                  <path d="M 148,92 C 148,87 153,87 153,92 C 153,95 150,98 148,100 C 146,98 144,95 144,92 Z" fill="#00BFFF" opacity="0.8" transform="rotate(15 148 92)" />
+                </g>
+              </svg>
+            </div>
+            
+            <!-- Dynamic Status Badge & Description -->
+            <div class="tiger-status-info">
+              <h3 id="tiger-status-title">자외선 안전 구역</h3>
+              <p id="tiger-status-desc">호랑이도 산뜻한 바람을 맞으며 응원할 준비가 되었어요!</p>
+            </div>
+          </div>
+
+          <!-- Current Weather & UV Info Card -->
+          <div class="glass-card weather-info-card">
+            <div class="uv-display-row">
+              <div class="uv-value-box">
+                <span class="label">현재 UV 지수</span>
+                <div class="val-group">
+                  <span id="current-uv-value" class="uv-val text-safe">1</span>
+                  <span id="current-uv-level" class="uv-badge bg-safe">낮음</span>
+                </div>
+              </div>
+              <div class="weather-temp-box">
+                <div class="temp-row">
+                  <span class="icon" id="current-weather-icon">☀️</span>
+                  <span id="current-temp" class="temp-val">22°C</span>
+                </div>
+                <span class="label">기상: 맑음</span>
+              </div>
+            </div>
+            <div class="uv-danger-bar-wrapper">
+              <div class="uv-danger-bar-bg">
+                <div id="uv-danger-bar-fill" class="uv-danger-bar-fill" style="width: 10%;"></div>
+              </div>
+              <div class="uv-bar-labels">
+                <span>낮음 (0-2)</span>
+                <span>보통 (3-5)</span>
+                <span>높음 (6-7)</span>
+                <span>매우높음 (8+)</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- RIGHT: Sunscreen Timer, Hydration Tracker & Simulation -->
+        <section class="dashboard-right">
+          
+          <!-- Sunscreen Timer Card -->
+          <div class="glass-card timer-card">
+            <div class="card-header-icon">🧴 선크림 타이머</div>
+            <div class="timer-flex">
+              <!-- Radial Progress Circle -->
+              <div class="timer-circle-container">
+                <svg class="progress-ring" width="120" height="120">
+                  <circle class="progress-ring__circle-bg" stroke="rgba(255,255,255,0.07)" stroke-width="8" fill="transparent" r="50" cx="60" cy="60"/>
+                  <circle id="timer-progress" class="progress-ring__circle" stroke="#D4AF37" stroke-width="8" fill="transparent" r="50" cx="60" cy="60" stroke-dasharray="314.16" stroke-dashoffset="0"/>
+                </svg>
+                <div class="timer-digits-box">
+                  <span id="timer-digits" class="digits">00:00:00</span>
+                  <span class="timer-label">재도포 대기</span>
+                </div>
+              </div>
+
+              <!-- Timer Controls and Details -->
+              <div class="timer-details">
+                <div class="setting-summary">
+                  <span>추천 재도포 주기: </span>
+                  <strong id="recommended-interval-text">3시간 00분</strong>
+                </div>
+                <div class="custom-interval-slider-group">
+                  <label for="custom-interval">주기 직접 조절 (분): <span id="custom-interval-val">180분</span></label>
+                  <input type="range" id="custom-interval" min="30" max="240" step="10" value="180">
+                </div>
+                <div class="btn-group">
+                  <button id="btn-apply-suncream" class="btn btn-gold btn-block">🧴 선크림 재도포 완료 기록</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hydration Tracker Card -->
+          <div class="glass-card hydration-card">
+            <div class="card-header-icon">💧 수분 섭취 트래커</div>
+            <div class="hydration-grid">
+              <div class="water-glass-display">
+                <!-- Visual Water Glass filling animation -->
+                <div class="glass-visual">
+                  <div class="glass-frame"></div>
+                  <div id="water-fill" class="water-fill" style="height: 0%;">
+                    <div class="wave"></div>
+                  </div>
+                </div>
+                <div class="glass-caption">
+                  <span id="hydration-percentage">0%</span>
+                </div>
+              </div>
+              <div class="hydration-controls">
+                <p class="hydration-info">
+                  오늘 마신 수분: <strong id="current-water-val">0</strong> ml / 권장량 <strong>2,000</strong> ml
+                </p>
+                <p class="tip-text">💡 땀을 흘릴 때는 시간당 250ml(한 컵) 이상 마셔주세요.</p>
+                <div class="btn-group">
+                  <button id="btn-drink-water" class="btn btn-blue btn-block">🥛 물 한 컵 기록 (+250ml)</button>
+                  <button id="btn-reset-water" class="btn btn-outline-sm">초기화</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Simulation Timeline Panel -->
+          <div class="glass-card simulation-card">
+            <div class="simulation-header">
+              <div class="card-header-icon">⏱️ 입실렌티 당일 타임라인 (시뮬레이터)</div>
+              <div class="sim-controls">
+                <button id="btn-sim-play" class="btn-icon">▶️ 재생</button>
+                <select id="select-sim-speed" class="select-sm">
+                  <option value="1">실시간</option>
+                  <option value="60" selected>1분/초 (60x)</option>
+                  <option value="180">3분/초 (180x)</option>
+                  <option value="600">10분/초 (600x)</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="timeline-slider-container">
+              <input type="range" id="sim-time-slider" min="540" max="1320" step="5" value="540">
+              <div class="time-readout">
+                <span>현재 시각: <strong id="sim-time-display">09:00</strong></span>
+                <span class="badge badge-accent" id="timeline-stage-badge">축제 입장 및 응원 준비</span>
+              </div>
+            </div>
+
+            <!-- Mini Horizontal Timeline showing weather preview -->
+            <div class="hourly-timeline" id="hourly-timeline-container">
+              <!-- Hourly ticks generated by Javascript -->
+            </div>
+          </div>
+
+          <!-- Log List (History) -->
+          <div class="glass-card history-card">
+            <div class="card-header-icon">📝 오늘 행동 로그</div>
+            <div class="log-container" id="activity-log">
+              <div class="log-empty">기록된 행동이 없습니다.</div>
+            </div>
+          </div>
+
+        </section>
+      </main>
+    </div>
+
+    <!-- Notification Request/Guide Modal -->
+    <div id="modal-notif" class="modal" style="display: none;">
+      <div class="glass-card modal-content">
+        <h2>🔔 실시간 알림 서비스 권한 요청</h2>
+        <p>선크림 재도포 시간과 수분 섭취 알림을 브라우저 푸시 알림으로 받아보실 수 있습니다. 브라우저 알림 권한을 승인해주세요.</p>
+        <div class="modal-buttons">
+          <button id="btn-allow-notif" class="btn btn-primary">권한 설정하기</button>
+          <button id="btn-close-notif" class="btn btn-outline">화면 알림으로만 보기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- In-App Notification Toast Overlay (Shows in center/top-right) -->
+    <div id="toast-container" class="toast-container"></div>
+  </div>
+
+  <!-- Audio Synthesizer Toggle / Sound Activation overlay for browsers restricting early audio -->
+  <div id="audio-enable-banner" class="audio-banner" style="display: none;">
+    <span>🎵 입실렌티의 시끄러운 환경에서도 선크림 알람 사운드를 듣기 위해 소리를 켜주세요.</span>
+    <button id="btn-enable-audio" class="btn btn-xs btn-gold">소리 켜기</button>
+  </div>
+
+  <!-- Javascript Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
